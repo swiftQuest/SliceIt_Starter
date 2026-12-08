@@ -30,7 +30,7 @@ enum AppTheme{
     
     enum Typography{
         
-        static let headerTitle = Font.system(size: 40, weight: .heavy, design: .rounded)
+        static let headerTitle = Font.system(size: 35, weight: .heavy, design: .rounded)
         static let screenTitle = Font.system(size: 28, weight: .bold, design: .rounded)
         static let sectionTitle = Font.system(size: 18, weight: .semibold, design: .rounded)
         static let body = Font.system(size: 16, weight: .regular, design: .default)
