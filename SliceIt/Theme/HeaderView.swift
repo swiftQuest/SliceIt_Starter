@@ -8,13 +8,26 @@ import SwiftUI
 
 struct HeaderView: View {
     var title = "The Math is Done!"
-    var showBackButton = true
+    var onBack: (()-> Void)? = nil
+   
+   // Used when there is no back button
+    init(title: String ) {
+        self.title = title
+        self.onBack = nil
+    }
+    
+    //USed when back button is needed
+    init(title: String, action: @escaping ()-> Void) {
+        self.title = title
+        self.onBack = action
+    }
+    
+    
     var body: some View {
         HStack(){
-            
-            if showBackButton{
+            if let onBack = onBack{
                 Button {
-                    
+                    onBack()
                 } label: {
                     Image(systemName: "chevron.left.circle")
                         .resizable()
@@ -34,8 +47,7 @@ struct HeaderView: View {
             Image(.coolPizza)
                 .resizable()
                 .frame(width: 60, height: 60)
-            
-            
+  
         }
         .shadow(
             color: Color.black.opacity(0.14),

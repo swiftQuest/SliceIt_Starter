@@ -20,6 +20,12 @@ struct PrimaryGradientButtonStyle: ButtonStyle{
                 
                     .strokeBorder(AppTheme.Colors.cardBorder)
             )
+            .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
+            .brightness(configuration.isPressed ? -0.04 : 0.0)
+            .animation(
+                .spring(response: 0.22, dampingFraction: 0.65, blendDuration: 0.05),
+                value: configuration.isPressed
+            )
     }
 }
 
